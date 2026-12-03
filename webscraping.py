@@ -23,8 +23,8 @@ def scrape():
     #wantedTime = f"{datetime.date.today()}T{hourInp}" # hourInp = 08:00:00 or 17:00:00
     total = []
     r.close()
-    #for index, hours in enumerate(["08:00:00", "12:00:00", "17:00:00"]):
-    for index, hours in enumerate(["20:00:00"]):
+    for index, hours in enumerate(["08:00:00", "12:00:00", "17:00:00"]):
+    #for index, hours in enumerate(["22:00:00", "22:00:00", "22:00:00"]):
         total.append([])
         wantedTime = f"{d}T{hours}"
         find_temp = data.find(wantedTime)
@@ -40,9 +40,12 @@ def scrape():
         #windDir = dataProc[4].split(":")[1]
         #percip = dataProc[5].split(":")[1]
         #symbol = dataProc[6].split(":")[1]
-        
-        total[index].extend([dataProc[0].replace("T", " "), dataProc[1].split(":")[1],dataProc[2].split(":")[1],dataProc[3].split(":")[1],dataProc[4].split(":")[1],dataProc[5].split(":")[1],dataProc[6].split(":")[1]])
-    
+        try:
+            total[index].extend([dataProc[0].replace("T", " "), dataProc[1].split(":")[1],dataProc[2].split(":")[1],dataProc[3].split(":")[1],dataProc[4].split(":")[1],dataProc[5].split(":")[1],dataProc[6].split(":")[1]])
+        except: #dummy data, exception may occur if pico is started after 08:00:00
+            total[index].extend([['9999-99-99 99:99:99', '9', '9', '9', '9', '9', '9']])
+        print(total)
+            
     del data, r
     gc.collect()
     return total

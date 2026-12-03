@@ -14,14 +14,13 @@ def writeToFile():
         lines = scrape()
         for line in lines:
             f.write(str(line) + "\n")
-            f.close()
+        f.close()
     del lines
 
 def connectInternet():
     print("Starting up the pico!")
     print("Connecting to wifi...")
-    Connect("internet", "password")
-    
+    Connect("Tele2_0e39ff", "x4ukx6yz")
         
 def sync_time():
     try:
